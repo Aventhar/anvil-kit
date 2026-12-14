@@ -1,0 +1,12 @@
+{
+	"compilerOptions": {
+		"module": "ESNext",
+		"target": "ES2018",
+		"moduleResolution": "bundler",
+		"noImplicitAny": true,
+		"strictNullChecks": true,
+		"isolatedModules": true,
+		"lib": ["DOM", "DOM.Iterable", "ES2020"]
+	},
+	"include": ["src/**/*.ts", "test/**/*.ts"]
+}

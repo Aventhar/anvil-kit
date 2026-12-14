@@ -1,0 +1,104 @@
+# The Anvil suite: conventions
+
+Every Anvil plugin should feel like part of one set: the same look, the same voice,
+the same habits. And the plugins should work together through published contracts,
+never through each other's internals. This document is how. Anvil-Layouts is the
+reference plugin: when this page is silent, do what it does. When a plugin needs a
+pattern Anvil-Layouts lacks, add it here and to Anvil-Layouts together.
+
+## Names
+
+| Thing | Pattern | Anvil-Layouts |
+|---|---|---|
+| Display name | `Anvil-<Thing>`, plain hyphen | Anvil-Layouts |
+| Plugin id, repo, folder | `anvil-<thing>` | `anvil-layouts` |
+| Root CSS class | `.anvil-<thing>` | `.anvil-layouts` |
+| Class prefix, two letters | `<xx>-` | `al-` |
+| Private CSS variables | `--<xx>-*` | `--al-indent` |
+| Data attributes | `data-<xx>-*` | `data-al-…` |
+| Code block language | `anvil-<thing>` | `anvil-layouts` |
+| View types | `anvil-<thing>-<view>` | `anvil-layouts-editor` |
+| Shared tokens | `--anvil-*`, from anvil-kit only | |
+
+Claimed class prefixes: `al` Anvil-Layouts, `at` Anvil-Tools. Claim one here before
+using it.
+
+## Look
+
+- **Colours come from the theme, always.** Use Obsidian's variables, through the
+  `--anvil-*` roles where one fits. A hard-coded colour in a plugin's own interface is
+  a bug: it breaks in someone's theme.
+- **Spacing, corners and interface text use the `--anvil-*` tokens** (styles/tokens.css).
+  A plugin opts in by putting these two lines in its styles.css and running
+  `npm run sync` in anvil-kit:
+
+  ```css
+  /* anvil-kit:tokens:start */
+  /* anvil-kit:tokens:end */
+  ```
+
+  Move rules onto tokens as they are touched. Converting everything at once only
+  risks visual changes nobody asked for.
+- **Tokens style the plugin's own interface, never the user's content.** Whatever a
+  plugin draws from the user's data must look the same in a vault with a different
+  theme, so a layout's own appearance travels in its JSON.
+- **Every selector is scoped** to the plugin's root class or its prefix. Nothing
+  restyles Obsidian, the theme or another plugin.
+- **Icons are Lucide**, through `setIcon`. One ribbon icon per plugin at most.
+- **Touch works.** `isDesktopOnly` is false across the suite. Anything revealed on
+  hover also has a `@media (hover: none)` rule, and an invisible control can't be
+  tapped.
+- **Pop-out windows work.** Use `el.doc` and `el.win`, `activeDocument`, and
+  `instanceOf`, never the global `document`, `window` or `instanceof` on DOM types.
+
+## Voice
+
+- **Sentence case** for commands, settings, buttons and headings. Commands start with
+  a verb and don't repeat the plugin's name: Obsidian shows it already.
+- **Notices say what happened, then what to do.** "Nothing to fold: this note has no
+  layout block." An error says what went wrong in the user's terms, never a stack.
+  Only notices that can appear out of context start with the plugin's name.
+- **Settings tabs are declarative** (`getSettingDefinitions`), grouped under short
+  headings, with no top-level heading naming the plugin. Descriptions say what
+  changes, not how it works inside.
+- **Help sits beside the field it explains**, as Anvil-Layouts' help icons do.
+
+## Data
+
+- **Settings carry `dataVersion`** and a `migrateData` step, and warn when written by a
+  newer version, as Anvil-Layouts does.
+- **Settings follow other devices.** Implement `onExternalSettingsChange`: reload and
+  migrate, so Sync never has an older copy overwrite a newer one.
+- **Notes change only through `vault.process`, `processFrontMatter` or the Editor,**
+  re-reading inside the callback. Never `vault.modify` with text read earlier.
+- **Shared file formats are versioned** (`schemaVersion`, `format`), and an importer
+  never silently replaces what the user has.
+
+## Working together
+
+- **Talk through the registry.** A plugin publishes its API with `publishApi` and
+  reaches another's with `onApi` or `getApi` (anvil-kit's src/registry.ts). Never read
+  another plugin's object through `app.plugins`, its DOM, or its data.json.
+- **Contracts live in anvil-kit**, in `src/contracts/<thing>.ts`, so a plugin can depend
+  on another's API without depending on its repo.
+- **Versioning:** adding a method keeps `apiVersion`; removing or changing one raises
+  it. Callers test for a newer method before calling it, and keep working, with less,
+  when the other plugin is missing or disabled.
+- **One owner per job.** When two plugins could both do something (folding properties
+  on open, say), one owns it and the other defers to it through the registry, so the
+  user never sees it happen twice.
+- **Code block languages and view types are never shared**: each belongs to one plugin.
+
+## Repo and release
+
+Each plugin repo copies Anvil-Layouts':
+- `eslint.config.mjs` (eslint-plugin-obsidianmd), `stylelint.config.mjs`, and the
+  tsconfig `lib`, so local lint matches the community review's scan;
+- vitest with the `test/support/obsidian.ts` stand-in;
+- esbuild config with the licence banner;
+- `version-bump.mjs`, `.npmrc` (`tag-version-prefix=""`), and the release workflow
+  (bare-version tags, a draft release, build attestations);
+- README, CONTRIBUTING.md and DESIGN.md laid out the same way.
+
+`src/kit/` in each plugin is generated: change anvil-kit, then run its `npm run sync`.
+Run `npm run sync:check` before a plugin release to catch a stale copy.
