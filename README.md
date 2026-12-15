@@ -2,6 +2,11 @@
 
 The shared foundation of the Anvil suite of Obsidian plugins. It is not a plugin.
 
+> **Found a problem?** Report it on the plugin you were using:
+> [Anvil-Layouts](https://github.com/Aventhar/anvil-layouts/issues/new/choose) or
+> [Anvil-Tools](https://github.com/Aventhar/anvil-tools/issues/new/choose). This repo
+> takes no issues of its own.
+
 - **[SUITE.md](SUITE.md):** the conventions every Anvil plugin follows.
 - **src/registry.ts:** how Anvil plugins find each other's APIs (`publishApi`,
   `getApi`, `onApi`).
