@@ -71,6 +71,9 @@ using it.
   migrate, so Sync never has an older copy overwrite a newer one.
 - **Notes change only through `vault.process`, `processFrontMatter` or the Editor,**
   re-reading inside the callback. Never `vault.modify` with text read earlier.
+  A note open in an editor may hold typing not yet saved, so change it through the
+  editor, replacing only the text that differs: use the kit's `processNote`
+  (src/notes.ts) in place of `vault.process`, which would lose that typing.
 - **Shared file formats are versioned** (`schemaVersion`, `format`), and an importer
   never silently replaces what the user has.
 - **Files a plugin makes live under one Anvil folder,** `Anvil` unless the user sets
