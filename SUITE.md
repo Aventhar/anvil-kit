@@ -74,11 +74,19 @@ using it.
 - **Shared file formats are versioned** (`schemaVersion`, `format`), and an importer
   never silently replaces what the user has.
 - **Files a plugin makes live under one Anvil folder,** `Anvil` unless the user sets
-  another, each kind in a subfolder named for it. The names in use: `Fonts`,
-  `Dictionary`, `Layouts`, `Samples`, `Images`, `Vectors` and `Exports`. A new kind of
-  file gets a new subfolder, added to this list. Each plugin offers the Anvil folder as
-  a setting (default `Anvil`).
-  A file the user placed somewhere else stays there.
+  another, each kind in a subfolder named for it. The names are `ANVIL_SUBFOLDERS` in
+  `src/folders.ts`: `Backups`, `Dictionary`, `Exports`, `Fonts`, `Images`, `Samples`
+  and `Vectors`. Every plugin's exports go in `Exports`, and backups of files it
+  rewrites in `Backups`, named after the file they keep (`word-list-bak01.md`). A new kind of file gets a new
+  subfolder, added there. A file the user placed somewhere else stays there.
+- **Anvil-Tools owns the Anvil folder setting.** Every other plugin shows the folder
+  too, with a checkbox, on by default: **Use Anvil folder location from Anvil-Tools
+  settings**. On, it uses Anvil-Tools' folder (`AnvilToolsApi.anvilFolder()`), and
+  changing the folder in its own settings changes Anvil-Tools' (`setAnvilFolder()`),
+  so it can be set from any plugin. Off, the plugin keeps a folder of its own. The
+  checkbox is greyed out while Anvil-Tools is missing, off or too old; the plugin then
+  goes on using the folder it last had. When the folder changes, each plugin moves
+  the files it made itself (`onAnvilFolderChanged`), never another plugin's.
 - **Fonts belong to Anvil-Tools.** Its Import fonts tool imports, keeps and registers them;
   other plugins name fonts by family and list what is installed through
   `AnvilToolsApi.fonts()`, drawing a missing one in a fallback font. A plugin holding
