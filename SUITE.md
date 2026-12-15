@@ -79,7 +79,7 @@ using it.
   file gets a new subfolder, added to this list. Each plugin offers the Anvil folder as
   a setting (default `Anvil`).
   A file the user placed somewhere else stays there.
-- **Fonts belong to Anvil-Tools.** Its Fonts tool imports, keeps and registers them;
+- **Fonts belong to Anvil-Tools.** Its Import fonts tool imports, keeps and registers them;
   other plugins name fonts by family and list what is installed through
   `AnvilToolsApi.fonts()`, drawing a missing one in a fallback font. A plugin holding
   font files (from an older version, or an old export) hands them over with
