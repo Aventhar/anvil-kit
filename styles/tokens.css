@@ -45,3 +45,14 @@ body {
 
 	--anvil-transition: 120ms ease-in-out;
 }
+
+/* The shared font picker (src/ui/font-picker.ts): each font named in itself, its source beneath. */
+.anvil-font-choice-name {
+	font-family: var(--anvil-choice-font, inherit);
+	font-size: 1.15em;
+}
+
+.anvil-font-choice-source {
+	font-size: var(--anvil-text-smaller);
+	color: var(--anvil-muted);
+}

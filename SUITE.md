@@ -81,7 +81,9 @@ using it.
   A file the user placed somewhere else stays there.
 - **Fonts belong to Anvil-Tools.** Its Fonts tool imports, keeps and registers them;
   other plugins name fonts by family and list what is installed through
-  `AnvilToolsApi.fonts()`, drawing a missing one in a fallback font.
+  `AnvilToolsApi.fonts()`, drawing a missing one in a fallback font. A plugin holding
+  font files (from an older version, or an old export) hands them over with
+  `AnvilToolsApi.installFonts()`.
 
 ## Working together
 
@@ -97,6 +99,9 @@ using it.
   on open, say), one owns it and the other defers to it through the registry, so the
   user never sees it happen twice.
 - **Code block languages and view types are never shared**: each belongs to one plugin.
+- **Shared interface lives in anvil-kit** too, in `src/ui/`, when two plugins offer the
+  same choice: the font picker (`FontPickerModal`) is one. Its styles ship with the
+  tokens, under `anvil-` class names.
 
 ## Repo and release
 
