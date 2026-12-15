@@ -13,7 +13,21 @@ export const TOOLS_API_VERSION = 1;
 /** Module ids, so a caller asking about one doesn't depend on a typed string. */
 export const TOOLS_MODULES = {
 	foldProperties: "fold-properties",
+	fonts: "fonts",
 } as const;
+
+/** One face of an installed font: what CSS asks for to get it. */
+export interface FontFaceSummary {
+	/** "400", or "100 900" for a variable font covering a range. */
+	weight: string;
+	style: "normal" | "italic";
+}
+
+/** A font family in the Fonts tool's library, every face of it. */
+export interface FontFamilySummary {
+	family: string;
+	faces: FontFaceSummary[];
+}
 
 /** See AnvilToolsApi.propertiesOnOpen. */
 export type PropertiesOnOpen = "fold" | "open";
@@ -43,6 +57,18 @@ export interface AnvilToolsApi extends AnvilApi {
 	 * can depend on the view the note opened in, which isn't settled before then.
 	 */
 	propertiesOnOpen(path: string): Promise<PropertiesOnOpen | undefined>;
+
+	/**
+	 * The font families the Fonts tool has installed, registered in every window so any
+	 * CSS can name them. Empty while the Fonts tool is off.
+	 */
+	fonts(): FontFamilySummary[];
+
+	/**
+	 * Calls back when fonts are added, changed or removed. `renamed` maps a family that
+	 * no longer exists to the one it became, so a plugin naming it can follow.
+	 */
+	onFontsChanged(callback: (renamed: Record<string, string>) => void, owner: Component): void;
 
 	/** Calls back when a module is switched on or off, or its settings change. */
 	onModulesChanged(callback: () => void, owner: Component): void;

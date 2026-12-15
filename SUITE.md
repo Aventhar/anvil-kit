@@ -73,6 +73,15 @@ using it.
   re-reading inside the callback. Never `vault.modify` with text read earlier.
 - **Shared file formats are versioned** (`schemaVersion`, `format`), and an importer
   never silently replaces what the user has.
+- **Files a plugin makes live under one Anvil folder,** `Anvil` unless the user sets
+  another, each kind in a subfolder named for it. The names in use: `Fonts`,
+  `Dictionary`, `Layouts`, `Samples`, `Images`, `Vectors` and `Exports`. A new kind of
+  file gets a new subfolder, added to this list. Each plugin offers the Anvil folder as
+  a setting (default `Anvil`).
+  A file the user placed somewhere else stays there.
+- **Fonts belong to Anvil-Tools.** Its Fonts tool imports, keeps and registers them;
+  other plugins name fonts by family and list what is installed through
+  `AnvilToolsApi.fonts()`, drawing a missing one in a fallback font.
 
 ## Working together
 
