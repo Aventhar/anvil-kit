@@ -1,14 +1,14 @@
 {
 	"name": "anvil-kit",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"private": true,
 	"description": "Shared foundation for the Anvil suite of Obsidian plugins: suite registry, public API contracts, design tokens.",
 	"type": "module",
 	"scripts": {
 		"check": "tsc -noEmit -skipLibCheck",
 		"test": "vitest run",
-		"sync": "node scripts/sync.mjs ../anvil-layouts ../anvil-tools",
-		"sync:check": "node scripts/sync.mjs --check ../anvil-layouts ../anvil-tools"
+		"sync": "node scripts/sync.mjs ../anvil-layouts ../anvil-tools ../anvil-landmarks",
+		"sync:check": "node scripts/sync.mjs --check ../anvil-layouts ../anvil-tools ../anvil-landmarks"
 	},
 	"author": "Aventhar",
 	"license": "MIT",

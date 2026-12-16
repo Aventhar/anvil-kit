@@ -13,7 +13,9 @@ export const ANVIL_SUBFOLDERS = {
 	backups: "Backups",
 	/** Spelling list (Anvil-Tools). */
 	dictionary: "Dictionary",
-	/** Exports and packages of every plugin: layouts, fonts. */
+	/** Drawing layers of scenes, as SVG (Anvil-Landmarks). */
+	drawings: "Drawings",
+	/** Exports and packages of every plugin: layouts, fonts, scenes, units. */
 	exports: "Exports",
 	/** Font files (Anvil-Tools' Import fonts). */
 	fonts: "Fonts",

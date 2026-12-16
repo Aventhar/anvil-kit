@@ -20,7 +20,7 @@ pattern Anvil-Layouts lacks, add it here and to Anvil-Layouts together.
 | View types | `anvil-<thing>-<view>` | `anvil-layouts-editor` |
 | Shared tokens | `--anvil-*`, from anvil-kit only | |
 
-Claimed class prefixes: `al` Anvil-Layouts, `at` Anvil-Tools. Claim one here before
+Claimed class prefixes: `al` Anvil-Layouts, `at` Anvil-Tools, `lm` Anvil-Landmarks. Claim one here before
 using it.
 
 ## Look
@@ -78,8 +78,8 @@ using it.
   never silently replaces what the user has.
 - **Files a plugin makes live under one Anvil folder,** `Anvil` unless the user sets
   another, each kind in a subfolder named for it. The names are `ANVIL_SUBFOLDERS` in
-  `src/folders.ts`: `Backups`, `Dictionary`, `Exports`, `Fonts`, `Images`, `Samples`
-  and `Vectors`. Every plugin's exports go in `Exports`, and backups of files it
+  `src/folders.ts`: `Backups`, `Dictionary`, `Drawings`, `Exports`, `Fonts`, `Images`,
+  `Samples` and `Vectors`. Every plugin's exports go in `Exports`, and backups of files it
   rewrites in `Backups`, named after the file they keep (`word-list-bak01.md`). A new kind of file gets a new
   subfolder, added there. A file the user placed somewhere else stays there.
 - **Anvil-Tools owns the Anvil folder setting.** Every other plugin shows the folder
