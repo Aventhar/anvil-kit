@@ -21,9 +21,11 @@ export const ANVIL_SUBFOLDERS = {
 	fonts: "Fonts",
 	/** Pictures layouts use (Anvil-Layouts). */
 	images: "Images",
+	/** Raster pictures used as glyphs and icons, such as PNG icon sets (Inline glyphs, landmarks). */
+	raster: "Raster",
 	/** Sample notes and their files (Anvil-Layouts). */
 	samples: "Samples",
-	/** SVG pictures and icon libraries (Anvil-Tools' Inline glyphs). */
+	/** SVG pictures and icon libraries (Inline glyphs, landmarks). */
 	vectors: "Vectors",
 } as const;
 

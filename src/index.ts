@@ -6,4 +6,5 @@ export * from "./ui/glyph-picker";
 export * from "./glyphs";
 export * from "./emoji";
 export * from "./folders";
+export * from "./pictures";
 export * from "./notes";
