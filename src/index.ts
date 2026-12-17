@@ -1,5 +1,6 @@
 export { type AnvilApi, getApi, onApi, publishApi } from "./registry";
 export * from "./contracts/layouts";
+export * from "./contracts/landmarks";
 export * from "./contracts/tools";
 export * from "./ui/font-picker";
 export * from "./ui/glyph-picker";
