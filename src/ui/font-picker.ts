@@ -66,7 +66,7 @@ function canAskForComputerFonts(win: Window): boolean {
 export class FontPickerModal extends SuggestModal<FontChoice> {
 	constructor(
 		app: App,
-		/** Families of Anvil-Tools' Import fonts tool, labelled as such. Empty without it. */
+		/** Families of Anvil-Tools' Import fonts tool, labeled as such. Empty without it. */
 		private anvilFamilies: () => string[],
 		private onPick: (value: string) => void,
 		private initialQuery = ""

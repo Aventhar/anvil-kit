@@ -21,6 +21,8 @@ export const ANVIL_SUBFOLDERS = {
 	fonts: "Fonts",
 	/** Pictures layouts use (Anvil-Layouts). */
 	images: "Images",
+	/** The suite's palette of named colors, `palette.json` (anvil-kit's palette store). */
+	palettes: "Palettes",
 	/** Raster pictures used as glyphs and icons, such as PNG icon sets (Inline glyphs, landmarks). */
 	raster: "Raster",
 	/** Sample notes and their files (Anvil-Layouts). */

@@ -41,7 +41,7 @@ export function isRaster(path: string): boolean {
 
 /**
  * Whether a picture kind may have see-through parts, which a glyph painted in one
- * colour needs: its shape is where it isn't see-through. JPEG and BMP are always
+ * color needs: its shape is where it isn't see-through. JPEG and BMP are always
  * solid, so painted they show as a block.
  */
 export function mayBeTransparent(path: string): boolean {

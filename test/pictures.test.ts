@@ -13,7 +13,7 @@ describe("picture files", () => {
 		expect(isRaster("a.webp")).toBe(true);
 	});
 
-	it("says which pictures can be painted in one colour", () => {
+	it("says which pictures can be painted in one color", () => {
 		expect(mayBeTransparent("a.png")).toBe(true);
 		expect(mayBeTransparent("a.svg")).toBe(true);
 		expect(mayBeTransparent("a.jpg")).toBe(false);

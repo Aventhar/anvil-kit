@@ -11,6 +11,9 @@ The shared foundation of the Anvil suite of Obsidian plugins. It is not a plugin
 - **src/registry.ts:** how Anvil plugins find each other's APIs (`publishApi`,
   `getApi`, `onApi`).
 - **src/contracts/:** each plugin's public API, as types.
+- **src/palette-store.ts, src/palette.ts:** the suite's shared palette of named
+  colors, kept in `Palettes/palette.json` in the Anvil folder.
+- **src/ui/:** shared interface: the font picker and the color picker.
 - **styles/tokens.css:** the shared `--anvil-*` design tokens.
 
 ## Using it in a plugin
@@ -34,5 +37,5 @@ To add a plugin, append its folder to the `sync` and `sync:check` scripts.
 ```sh
 npm install
 npm run check   # types
-npm test        # registry tests
+npm test        # unit tests
 ```

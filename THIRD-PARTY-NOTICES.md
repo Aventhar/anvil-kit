@@ -1,7 +1,7 @@
 # Third-party notices
 
 anvil-kit is MIT-licensed (see `LICENSE`). It also holds the data below, under its own
-licence. Each Anvil plugin carries a copy of the kit in `src/kit/`, and so a copy of
+license. Each Anvil plugin carries a copy of the kit in `src/kit/`, and so a copy of
 this data, and repeats this notice.
 
 ## Unicode emoji data

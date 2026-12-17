@@ -73,7 +73,7 @@ export function skinToneOf(char: string): number {
 	return 0;
 }
 
-/** Without variation selector 16 (the colourful form) or skin tones: what lookups compare. */
+/** Without variation selector 16 (the colorful form) or skin tones: what lookups compare. */
 const bare = (char: string): string => char.replace(/\uFE0F|\uD83C[\uDFFB-\uDFFF]/g, "");
 
 /** An emoji's name, with its skin tone if it has one ("waving hand: medium skin tone"), or "" if it isn't in the list. */

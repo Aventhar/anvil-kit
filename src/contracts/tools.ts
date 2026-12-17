@@ -36,7 +36,7 @@ export interface FontToInstall {
 	/** "400", or "100 900" for a variable font. */
 	weight: string;
 	style: "normal" | "italic";
-	/** What its licence allows, if known: installable, editable, preview, restricted. */
+	/** What its license allows, if known: installable, editable, preview, restricted. */
 	embedding?: string;
 	/** A name for the file, such as "Lora-Bold.woff2". */
 	fileName: string;
