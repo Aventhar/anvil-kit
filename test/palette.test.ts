@@ -17,7 +17,7 @@ import { ANVIL_SUBFOLDERS } from "../src/folders";
 const ink = { id: "deep-ink", name: "Deep ink", value: "#223344" };
 
 describe("palette references", () => {
-	it("are a variable with the colour as its fallback", () => {
+	it("are a variable with the color as its fallback", () => {
 		expect(paletteReference(ink)).toBe("var(--anvil-color-deep-ink, #223344)");
 	});
 
@@ -38,11 +38,11 @@ describe("palette references", () => {
 		expect(currentReferences("var(--anvil-color-gone, #999)", [accent])).toBe("var(--anvil-color-gone, #999)");
 	});
 
-	it("are baked in when a colour is deleted", () => {
+	it("are baked in when a color is deleted", () => {
 		expect(bakeReferences("var(--anvil-color-deep-ink, #000) and var(--al-color-deep-ink)", ink)).toBe("#223344 and #223344");
 	});
 
-	it("bring back colours an import names and the palette lacks", () => {
+	it("bring back colors an import names and the palette lacks", () => {
 		const found = missingColors(["var(--anvil-color-sea-green, #2e8b57)", "var(--al-color-deep-ink, #000)", "var(--anvil-color-nofallback)"], [ink]);
 		expect(found).toEqual([{ id: "sea-green", name: "Sea green", value: "#2e8b57" }]);
 	});
@@ -76,7 +76,7 @@ describe("the palette file", () => {
 		expect(read.problems).toHaveLength(3);
 	});
 
-	it("reads an empty or broken file as no colours, and a newer one as newer", () => {
+	it("reads an empty or broken file as no colors, and a newer one as newer", () => {
 		expect(readPaletteFile("").colors).toEqual([]);
 		expect(readPaletteFile("{nope").problems).toEqual(["The palette file isn't valid JSON."]);
 		expect(readPaletteFile(JSON.stringify({ format: 2, colors: [ink] }))).toMatchObject({ colors: [ink], newer: true });
@@ -97,7 +97,7 @@ describe("merging palettes", () => {
 	});
 });
 
-describe("colours as numbers", () => {
+describe("colors as numbers", () => {
 	it("read hex and rgb, and write hex", () => {
 		expect(parseColor("#f0a")).toEqual({ r: 255, g: 0, b: 170, a: 1 });
 		expect(parseColor("rgba(10, 20, 30, 50%)")).toEqual({ r: 10, g: 20, b: 30, a: 0.5 });

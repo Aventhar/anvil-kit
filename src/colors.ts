@@ -1,7 +1,7 @@
 /**
- * Colours as numbers: reading the hex and rgb() forms, and writing hex with an alpha
- * byte only when it says something. Moved from Anvil-Layouts' colour picker so every
- * Anvil plugin reads a colour the same way. Plain code, no Obsidian.
+ * Colors as numbers: reading the hex and rgb() forms, and writing hex with an alpha
+ * byte only when it says something. Moved from Anvil-Layouts' color picker so every
+ * Anvil plugin reads a color the same way. Plain code, no Obsidian.
  */
 
 export interface Rgba {
@@ -68,8 +68,8 @@ function hexPair(n: number): string {
 }
 
 /**
- * Hex, with the alpha byte only when it says something. A fully opaque colour writes
- * #RRGGBB, because #RRGGBBFF is the same colour spelled less familiarly.
+ * Hex, with the alpha byte only when it says something. A fully opaque color writes
+ * #RRGGBB, because #RRGGBBFF is the same color spelled less familiarly.
  */
 export function formatHex(color: Rgba): string {
 	const base = `#${hexPair(color.r)}${hexPair(color.g)}${hexPair(color.b)}`;
