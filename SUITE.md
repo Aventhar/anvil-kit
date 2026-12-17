@@ -79,7 +79,7 @@ using it.
 - **Files a plugin makes live under one Anvil folder,** `Anvil` unless the user sets
   another, each kind in a subfolder named for it. The names are `ANVIL_SUBFOLDERS` in
   `src/folders.ts`: `Backups`, `Dictionary`, `Drawings`, `Exports`, `Fonts`, `Images`,
-  `Raster`, `Samples` and `Vectors`. Pictures used as glyphs and icons go in `Vectors`
+  `Palettes`, `Raster`, `Samples` and `Vectors`. Pictures used as glyphs and icons go in `Vectors`
   (SVG) or `Raster` (PNG, JPEG, GIF, WebP, AVIF, BMP: `RASTER_EXTENSIONS` in
   `src/pictures.ts`). Every plugin's exports go in `Exports`, and backups of files it
   rewrites in `Backups`, named after the file they keep (`word-list-bak01.md`). A new kind of file gets a new
@@ -92,6 +92,35 @@ using it.
   checkbox is greyed out while Anvil-Tools is missing, off or too old; the plugin then
   goes on using the folder it last had. When the folder changes, each plugin moves
   the files it made itself (`onAnvilFolderChanged`), never another plugin's.
+- **One palette for the suite.** *Planned, anvil-kit 1.4.0.* The named colours a user
+  keeps are shared by every Anvil plugin, so a colour named in Anvil-Layouts can be
+  picked in Anvil-Landmarks, and changing it changes both.
+  - **Kept in a file, not in a plugin's settings**: `Palettes/palette.json` in the
+    Anvil folder, read and written only through the kit (`src/palette.ts`). No plugin
+    owns it, and none is needed for it: it works with any mix of Anvil plugins, syncs
+    with the vault, and outlives any one plugin. Its format:
+    `{ "format": 1, "colors": [{ "id": "deep-ink", "name": "Deep ink", "value": "#223344" }] }`.
+    The id is stable, so renaming a colour changes no reference to it.
+  - **Written with `vault.process`**, re-reading inside the callback, so two plugins
+    saving at once don't lose each other's change. Each plugin watches the file and
+    redraws what uses the palette when it changes, wherever the change came from.
+  - **Referenced as a CSS variable with the colour as its fallback**:
+    `var(--anvil-color-deep-ink, #223344)`, the way Anvil-Layouts started it. The kit
+    defines the `--anvil-color-*` variables on every window, once, from the file. The
+    fallback is what travels: an export shows the colour it was made with in a vault
+    without that palette, and importing it there adds the colour back. Fallbacks can
+    lag behind a change until their owner next writes them; they're only drawn when
+    the palette doesn't have the colour.
+  - **Deleting a colour never changes a look**: every reference keeps its fallback,
+    and each plugin writes the value in place of the variable in its own data when it
+    next tidies (Anvil-Layouts at once, as it does today).
+  - **The picker is the kit's** (`src/ui/`): one colour field for the suite, with the
+    palette's swatches, adding the colour being picked to the palette, and editing
+    and renaming entries.
+  - **Moving the Anvil folder** moves the palette with it: the first plugin to notice
+    moves the file, and the others find it already there. A plugin given an Anvil
+    folder of its own (the checkbox off) has a palette of its own, and its setting
+    says so.
 - **Fonts belong to Anvil-Tools.** Its Import fonts tool imports, keeps and registers them;
   other plugins name fonts by family and list what is installed through
   `AnvilToolsApi.fonts()`, drawing a missing one in a fallback font. A plugin holding
@@ -113,8 +142,9 @@ using it.
   user never sees it happen twice.
 - **Code block languages and view types are never shared**: each belongs to one plugin.
 - **Shared interface lives in anvil-kit** too, in `src/ui/`, when two plugins offer the
-  same choice: the font picker (`FontPickerModal`) is one. Its styles ship with the
-  tokens, under `anvil-` class names.
+  same choice: the font picker (`FontPickerModal`) is one, and the colour picker, with
+  the suite's palette, is next (see Data). Their styles ship with the tokens, under
+  `anvil-` class names.
 
 ## Repo and release
 
