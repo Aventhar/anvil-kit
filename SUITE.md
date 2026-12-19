@@ -55,6 +55,14 @@ using it.
 
 - **Sentence case** for commands, settings, buttons and headings. Commands start with
   a verb and don't repeat the plugin's name: Obsidian shows it already.
+- **An ellipsis means a dialog follows**, on buttons only: "Import…", "Export…".
+  Command names never end in one.
+- **Rows of things you made** (units, layouts, glyphs, colors) offer **Edit** and
+  **Delete**, as words or as pencil and trash icons with those tooltips. Delete asks
+  first. A dialog for a new one is titled "New terrain"; for one that exists, "Edit
+  Forest".
+- **U.S. English**: color, gray, center, meter, afterward, anymore. "Couldn't", not
+  "Could not". Counts are real plurals ("1 layout", "3 layouts"), never "layout(s)".
 - **Notices say what happened, then what to do.** "Nothing to fold: this note has no
   layout block." An error says what went wrong in the user's terms, never a stack.
   Only notices that can appear out of context start with the plugin's name.
@@ -128,6 +136,11 @@ using it.
   `AnvilToolsApi.fonts()`, drawing a missing one in a fallback font. A plugin holding
   font files (from an older version, or an old export) hands them over with
   `AnvilToolsApi.installFonts()`.
+- **Picture frames are drawn one way.** *Since anvil-kit 1.8.0.* A picture used as a
+  box's border (an Anvil-Layouts block, an Anvil-Landmarks scene's box) goes through
+  `pictureFrameCss` in `src/frames.ts`: the same slice (30, or a share such as 33%),
+  width (24px) and edge repeats (stretch, repeat, round, space), and a box with no
+  border of its own given an invisible one to draw in.
 
 ## Working together
 
