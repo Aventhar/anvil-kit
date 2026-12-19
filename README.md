@@ -13,6 +13,10 @@ The shared foundation of the Anvil suite of Obsidian plugins. It is not a plugin
 - **src/contracts/:** each plugin's public API, as types.
 - **src/palette-store.ts, src/palette.ts:** the suite's shared palette of named
   colors, kept in `Palettes/palette.json` in the Anvil folder.
+- **src/sidebar.ts, src/ui/sidebar-view.ts:** the Anvil sidebar, one panel in the
+  right sidebar with a section from each plugin; see [docs/SIDEBAR.md](docs/SIDEBAR.md).
+  Import the panel from `src/kit/ui/sidebar-view`, not the index, so tests that stand
+  in for Obsidian don't need its views.
 - **src/ui/:** shared interface: the font picker and the color picker.
 - **styles/tokens.css:** the shared `--anvil-*` design tokens.
 
