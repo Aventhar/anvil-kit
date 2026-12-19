@@ -1,9 +1,9 @@
 # The Anvil sidebar: design note
 
-Status: approved 2026-12-19 (decisions at the end). Built 2026-12-19, not yet released:
-kit 1.9.0, with the Scene section in Anvil-Landmarks, the Layout section in
-Anvil-Layouts, and This note and Vault in Anvil-Tools. Left for later: the Fold
-properties row and the Layout section's "out of date" warning (see "Not built yet").
+Status: approved 2026-12-19 (decisions at the end). Released 2026-12-19 in kit 1.9.0,
+with the Scene section in Anvil-Landmarks 1.1.0, the Layout section in Anvil-Layouts 2.4.0,
+and This note and Vault in Anvil-Tools 1.7.0. The Properties row, the Layout section's
+"Not shown" warning and the live Vault rows followed (see "Built after the first release").
 
 One panel in Obsidian's right sidebar, shared by every Anvil plugin installed. It follows the
 note you're looking at and shows what each plugin can do with that note. With one plugin
@@ -24,7 +24,7 @@ Port Halloway
     View · Layers · Measure · Study · Tours · Landmarks
 ▾ Layout                         (Layouts)
     Uses  [Encyclopedia entry ▾]   Edit layout
-    Fill in…    Out of date: 2 blocks renamed  [Update]
+    Fill in…    Not shown: "heading"
 ▾ This note                      (Tools)
     Properties  [Fold] [Show hidden]
     Note view   Reading, locked  [Unlock]
@@ -60,8 +60,8 @@ Shows for a note with a layout block.
 - **Uses:** the note's layout, with a menu to switch it (several blocks: one row each).
 - **Edit layout:** opens the layout editor on it.
 - **Fill in…:** the same form as the Fill in button on the block.
-- **Out of date:** when the note's block names no longer match its layout (what Anvil-Layouts
-  already detects when saving), say so here, with **Update**.
+- **Not shown:** text in the note under a name its layout has no block for (often left by a
+  rename the note wasn't updated for), named here. See "Built after the first release".
 
 Later, not in the first version: Insert layout block for a note without one.
 
@@ -138,12 +138,20 @@ line pointing to the panel, so people find it.
 5. **First round:** kit 1.9.0 and Anvil-Landmarks 1.1.0 (the scene sidebar moves into the
    panel); Anvil-Layouts and Anvil-Tools follow.
 
-## Not built yet
+## Built after the first release
 
-- **Fold properties row** in This note: Anvil-Tools' Fold properties decides when a note
-  opens and has no "fold this note now" to call. It needs one first.
-- **Out of date** in the Layout section: Anvil-Layouts finds mismatched block names only
-  when a layout is saved, across the vault. Checking one note as it's shown needs that
-  check split out.
-- **Trash manager's count** and **Vault backup's last time** are read when the section is
-  drawn, so they're as fresh as the last note switch, not live.
+- **Properties row** in This note: Anvil-Tools' Fold properties gained `isFolded`,
+  `toggle` and `reasonFor`, so the row shows whether the note's properties are folded,
+  why they fold or not as it opens (its own property, a layout kept open, or the
+  rules), and **Fold** / **Unfold**. A fold made by clicking the note's own Properties
+  heading shows the next time the row is drawn.
+- **Not shown** in the Layout section, in place of "Out of date": renames are only
+  known while a layout is saved, so a note can't be checked for them later. What can be
+  checked is text under a name the layout (or a layout it nests) has no block for,
+  which isn't shown; the row names it. No **Update**: which block it should become
+  can't be known. The block list's order and property comments, which the editor
+  offers to tidy on save, aren't flagged: they're cosmetic, and notes written by hand
+  would all be flagged. Drawn again when a layout is saved.
+- **Vault**: the backup's time is told again each minute, and the trash counted again
+  half a second after files are deleted or created and when the trash dialog closes,
+  with a quick count that reads no sizes.
