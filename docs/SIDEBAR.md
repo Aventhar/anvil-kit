@@ -63,7 +63,7 @@ Shows for a note with a layout block.
 - **Not shown:** text in the note under a name its layout has no block for (often left by a
   rename the note wasn't updated for), named here. See "Built after the first release".
 
-Later, not in the first version: Insert layout block for a note without one.
+For a note without a layout block: **Add a layout**, which adds one at the end of the note.
 
 ### This note (Anvil-Tools)
 
@@ -144,7 +144,7 @@ line pointing to the panel, so people find it.
   `toggle` and `reasonFor`, so the row shows whether the note's properties are folded,
   why they fold or not as it opens (its own property, a layout kept open, or the
   rules), and **Fold** / **Unfold**. A fold made by clicking the note's own Properties
-  heading shows the next time the row is drawn.
+  heading shows at once (see Polish, below).
 - **Not shown** in the Layout section, in place of "Out of date": renames are only
   known while a layout is saved, so a note can't be checked for them later. What can be
   checked is text under a name the layout (or a layout it nests) has no block for,
@@ -152,6 +152,14 @@ line pointing to the panel, so people find it.
   can't be known. The block list's order and property comments, which the editor
   offers to tidy on save, aren't flagged: they're cosmetic, and notes written by hand
   would all be flagged. Drawn again when a layout is saved.
+- **Polish (2026-12-20):** the Properties row watches the note's properties (a
+  MutationObserver on their class, `watchFold`), so a fold made with their own heading
+  shows at once, and draws again when the note switches between Reading and editing.
+  Inline glyphs shows each glyph drawn as it appears, with its count, as a button
+  opening that glyph's settings; the row is drawn again when they close. The Layout
+  section offers **Add a layout** for a note with no block: the chosen layout's block,
+  written as the Insert layout block command writes it (`src/insert-block.ts`), added at
+  the end of the note.
 - **Vault**: the backup's time is told again each minute, and the trash counted again
   half a second after files are deleted or created and when the trash dialog closes,
   with a quick count that reads no sizes.
