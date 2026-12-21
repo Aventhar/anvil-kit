@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { App, Plugin } from "obsidian";
-import { SIDEBAR_ORDER, type SidebarSection, addSidebarSection, offerSidebarHost, onSidebarSections, sidebarHost, sidebarSections } from "../src/sidebar";
+import { SIDEBAR_ORDER, type SidebarSection, addSidebarSection, arrangeSections, movedSections, offerSidebarHost, onSidebarSections, sidebarHost, sidebarSections } from "../src/sidebar";
 
 /** Just what the sidebar uses of a plugin: its app, its id, and cleanups run on unload. */
 function fakePlugin(app: App, id: string) {
@@ -136,5 +136,19 @@ describe("the Anvil sidebar's sections", () => {
 			console.error = quiet;
 		}
 		expect(heard).toBe(1);
+	});
+});
+
+describe("the sections' order", () => {
+	it("follows the order dragged into, leaving sections it doesn't name in their places", () => {
+		expect(arrangeSections(["scene", "layout", "note", "vault"], [])).toEqual(["scene", "layout", "note", "vault"]);
+		expect(arrangeSections(["scene", "layout", "note", "vault"], ["vault", "scene"])).toEqual(["vault", "layout", "note", "scene"]);
+		expect(arrangeSections(["scene", "dates", "note"], ["note", "gone", "scene", "note"])).toEqual(["note", "dates", "scene"]);
+	});
+
+	it("moves one section before or after another, keeping what isn't shown", () => {
+		expect(movedSections(["a", "b", "c"], ["x"], "c", "a", false)).toEqual(["c", "a", "b", "x"]);
+		expect(movedSections(["a", "b", "c"], [], "a", "b", true)).toEqual(["b", "a", "c"]);
+		expect(movedSections(["a", "b"], ["b", "a"], "a", "nowhere", true)).toEqual(["a", "b"]);
 	});
 });
