@@ -34,13 +34,18 @@ Port Halloway
 ```
 
 - **It follows the active note.** Switch notes and the panel switches with it, as the scene
-  sidebar does today. Sections with nothing to show for a note are hidden, not empty. A note
-  with no scene and no layout shows only the Tools sections.
+  sidebar does today. Every installed plugin's heading is always in sight: a section with
+  nothing for the note says so in one line under its heading ("Nothing from Landmarks for
+  this note."), so you can see what's installed and drag the headings into order.
 - **Folded or open is remembered** per section, for every note alike.
 - **Order:** Scene, Layout, This note, Vault. The more particular to this note a section is,
   the higher it sits. Fixed, not a setting.
 - **No note open** (a canvas, a graph, an empty tab): a short line saying the panel follows
   notes, plus the Vault section.
+- **Its tab is always there:** while any Anvil plugin is installed, the panel's anvil icon
+  sits among the right sidebar's tabs, made at startup without being brought forward.
+  Closing it puts it straight back, and it survives one plugin handing the panel to
+  another; two are never kept.
 - **Opening it:** a ribbon icon and a command, **Show Anvil sidebar**, from any Anvil plugin.
   Landmarks' toolbar sidebar button and its **Show scene sidebar** command open the panel
   with the Scene section unfolded.
