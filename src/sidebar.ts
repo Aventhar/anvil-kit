@@ -24,7 +24,7 @@ import { arrangeOrder, movedOrder } from "./order";
 export const ANVIL_SIDEBAR_VIEW_TYPE = "anvil-sidebar";
 
 /** Where each plugin's sections go: the more particular to the note, the higher. */
-export const SIDEBAR_ORDER = { scene: 10, layout: 20, note: 30, vault: 40 } as const;
+export const SIDEBAR_ORDER = { scene: 10, layout: 20, chronicles: 25, note: 30, vault: 40 } as const;
 
 /** The note the panel follows: the file in front, and its tab. Null file for a tab with none. */
 export interface SidebarNote {

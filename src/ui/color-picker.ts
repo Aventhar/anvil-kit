@@ -238,10 +238,10 @@ export function drawPaletteRow(setting: Setting, palette: PaletteStore, color: P
 		t.inputEl.addClass("anvil-color-value");
 		t.inputEl.addEventListener("change", () => palette.setValue(color.id, t.getValue()));
 	});
-	setting.addButton((btn) =>
+	setting.addExtraButton((btn) =>
 		btn
-			.setButtonText("Delete")
-			.setDestructive()
+			.setIcon("trash-2")
+			.setTooltip("Delete")
 			.setDisabled(locked)
 			.onClick(async () => {
 				if (options.confirmDelete && !(await options.confirmDelete())) return;
@@ -250,3 +250,6 @@ export function drawPaletteRow(setting: Setting, palette: PaletteStore, color: P
 			})
 	);
 }
+
+/** What deleting a palette color asks, in every plugin. */
+export const PALETTE_DELETE_DETAIL = "Everything using it, in every Anvil plugin, keeps its look: the color is written into each place it was used.";

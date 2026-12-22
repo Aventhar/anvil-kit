@@ -17,7 +17,19 @@ The shared foundation of the Anvil suite of Obsidian plugins. It is not a plugin
   right sidebar with a section from each plugin; see [docs/SIDEBAR.md](docs/SIDEBAR.md).
   Import the panel from `src/kit/ui/sidebar-view`, not the index, so tests that stand
   in for Obsidian don't need its views.
-- **src/ui/:** shared interface: the font picker and the color picker.
+- **src/ui/:** shared interface: the font, glyph and color pickers; questions and name
+  prompts (`confirm.ts`, `pickers.ts`); settings-row parts such as color swatches, row
+  actions and help icons (`fields.ts`); settings cards and the Colors list
+  (`settings.ts`); viewer toolbar buttons (`toolbar.ts`); editing windows' Enter, focus
+  and buttons (`windows.ts`); an editor's own window that floats rather than taking a
+  full-screen space of its own (`window-float.ts`).
+- **src/anvil-folder.ts:** following Anvil-Tools' Anvil folder, and moving a plugin's own
+  folders with it.
+- **src/paths.ts, src/vault-files.ts, src/text.ts, src/properties.ts:** paths and file
+  names, writing files, plurals, and the names of the properties the suite owns.
+- **src/exchange.ts, src/ui/exchange.ts:** exports and imports: the file shape every
+  plugin's exports share, the Exports-first file picker, and the palette's Export and
+  Import buttons.
 - **styles/tokens.css:** the shared `--anvil-*` design tokens.
 
 ## Using it in a plugin

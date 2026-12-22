@@ -11,6 +11,8 @@ export const DEFAULT_ANVIL_FOLDER = "Anvil";
 export const ANVIL_SUBFOLDERS = {
 	/** Earlier versions of files a plugin rewrites, such as the spelling list's. */
 	backups: "Backups",
+	/** Calendars, one JSON file each (Anvil-Chronicles). */
+	calendars: "Calendars",
 	/** Spelling list (Anvil-Tools). */
 	dictionary: "Dictionary",
 	/** Drawing layers of scenes, as SVG (Anvil-Landmarks). */
@@ -25,7 +27,7 @@ export const ANVIL_SUBFOLDERS = {
 	palettes: "Palettes",
 	/** Raster pictures used as glyphs and icons, such as PNG icon sets (Inline glyphs, landmarks). */
 	raster: "Raster",
-	/** Sample notes and their files (Anvil-Layouts). */
+	/** Sample notes and their files, each plugin's in a folder of its own: "Samples/Anvil-Layouts Examples". */
 	samples: "Samples",
 	/** SVG pictures and icon libraries (Inline glyphs, landmarks). */
 	vectors: "Vectors",

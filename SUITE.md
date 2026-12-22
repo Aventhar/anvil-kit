@@ -20,7 +20,7 @@ pattern Anvil-Layouts lacks, add it here and to Anvil-Layouts together.
 | View types | `anvil-<thing>-<view>` | `anvil-layouts-editor` |
 | Shared tokens | `--anvil-*`, from anvil-kit only | |
 
-Claimed class prefixes: `al` Anvil-Layouts, `at` Anvil-Tools, `lm` Anvil-Landmarks. Claim one here before
+Claimed class prefixes: `al` Anvil-Layouts, `at` Anvil-Tools, `lm` Anvil-Landmarks, `ac` Anvil-Chronicles. Claim one here before
 using it.
 
 ## Look
@@ -62,18 +62,32 @@ using it.
   a verb and don't repeat the plugin's name: Obsidian shows it already.
 - **An ellipsis means a dialog follows**, on buttons only: "Import…", "Export…".
   Command names never end in one.
-- **Rows of things you made** (units, layouts, glyphs, colors) offer **Edit** and
-  **Delete**, as words or as pencil and trash icons with those tooltips. Delete asks
-  first. A dialog for a new one is titled "New terrain"; for one that exists, "Edit
-  Forest".
+- **Rows of things you made** (units, layouts, glyphs, colors, calendars) end in icon
+  buttons with tooltips, always in this order: **Edit** (pencil), **Duplicate** (copy),
+  **Export** (download), **Delete** (trash-2), using `addRowActions` (`src/ui/fields.ts`).
+  A row offers only those that make sense. Delete asks first, with the kit's
+  `confirmDelete` ("Delete Forest?"), never `window.confirm`. A dialog for a new one is
+  titled "New terrain"; for one that exists, "Edit Forest".
+- **Windows**: Cancel sits before the main button, at the end; Enter takes the main
+  button, unless it loses something, when focus starts on Cancel. A window that asks a
+  name uses `askText` (`src/ui/pickers.ts`), which says what's wrong in the window.
+- **Words for the same thing are the same everywhere**: a *picture* (never image),
+  a *style* (never look), *Export* and *Import…*, *Colors* for the palette.
 - **U.S. English**: color, gray, center, meter, afterward, anymore. "Couldn't", not
   "Could not". Counts are real plurals ("1 layout", "3 layouts"), never "layout(s)".
 - **Notices say what happened, then what to do.** "Nothing to fold: this note has no
   layout block." An error says what went wrong in the user's terms, never a stack.
   Only notices that can appear out of context start with the plugin's name.
 - **Settings tabs are declarative** (`getSettingDefinitions`), grouped under short
-  headings, with no top-level heading naming the plugin. Descriptions say what
-  changes, not how it works inside.
+  headings, with no top-level heading naming the plugin, each group a card
+  (`asCards`, `src/ui/settings.ts`). Descriptions say what changes, not how it works
+  inside. Groups come in one order in every plugin: the things you make first, then
+  how the plugin behaves, then how it looks (styles), then **Colors**
+  (`paletteListDefinition`), **Note properties**, **Samples**, and **Files** last. A
+  list of things you can take elsewhere ends with an "Export and import …" row:
+  Export, then Import….
+- **A field that renames something is taken when it's left**, not while it's typed
+  (`addCommitText`, `src/ui/fields.ts`): property names, prefixes, folders.
 - **Help sits beside the field it explains**, as Anvil-Layouts' help icons do.
 
 ## Data
@@ -89,10 +103,22 @@ using it.
   (src/notes.ts) in place of `vault.process`, which would lose that typing.
 - **Shared file formats are versioned** (`schemaVersion`, `format`), and an importer
   never silently replaces what the user has.
+- **What a user sets up can go to another vault.** *Since anvil-kit 1.15.0.* Every
+  list or set of settings a user builds by hand (styles, rules, names, colors,
+  calendars) has Export and Import. An export is a file in `Exports` made with
+  `exportAs` (`src/ui/exchange.ts`), tagged with its kind and format version
+  (`packExchange`, `src/exchange.ts`); an import is chosen with `importAs`, which lists
+  the Exports folder's files first and refuses a file of another kind or a newer
+  format. Importing adds: a thing whose name is taken comes in as "Name (imported)"
+  (`importedName`), and the same thing again is skipped. A single set of settings that
+  can only be replaced asks first (`askConfirm`). The palette's buttons are the kit's
+  (`paletteExchangeButtons`), under every Colors list.
 - **Files a plugin makes live under one Anvil folder,** `Anvil` unless the user sets
   another, each kind in a subfolder named for it. The names are `ANVIL_SUBFOLDERS` in
-  `src/folders.ts`: `Backups`, `Dictionary`, `Drawings`, `Exports`, `Fonts`, `Images`,
-  `Palettes`, `Raster`, `Samples` and `Vectors`. Pictures used as glyphs and icons go in `Vectors`
+  `src/folders.ts`: `Backups`, `Calendars`, `Dictionary`, `Drawings`, `Exports`, `Fonts`, `Images`,
+  `Palettes`, `Raster`, `Samples` and `Vectors`. Each plugin's samples sit in a folder
+  of their own in `Samples` ("Anvil-Layouts Examples"), and only that folder moves with
+  the plugin. Pictures used as glyphs and icons go in `Vectors`
   (SVG) or `Raster` (PNG, JPEG, GIF, WebP, AVIF, BMP: `RASTER_EXTENSIONS` in
   `src/pictures.ts`). Every plugin's exports go in `Exports`, and backups of files it
   rewrites in `Backups`, named after the file they keep (`word-list-bak01.md`). A new kind of file gets a new
@@ -153,7 +179,9 @@ using it.
   reaches another's with `onApi` or `getApi` (anvil-kit's src/registry.ts). Never read
   another plugin's object through `app.plugins`, its DOM, or its data.json.
 - **Contracts live in anvil-kit**, in `src/contracts/<thing>.ts`, so a plugin can depend
-  on another's API without depending on its repo.
+  on another's API without depending on its repo. Anvil-Chronicles' (since kit 1.15.0)
+  gives dates in the vault's calendars: Anvil-Layouts shows a property as a date in
+  one, and Anvil-Landmarks says when a journey arrives.
 - **Versioning:** adding a method keeps `apiVersion`; removing or changing one raises
   it. Callers test for a newer method before calling it, and keep working, with less,
   when the other plugin is missing or disabled.
@@ -164,7 +192,25 @@ using it.
 - **Shared interface lives in anvil-kit** too, in `src/ui/`, when two plugins offer the
   same choice: the font picker (`FontPickerModal`) is one, and the color picker
   (`ColorPickerModal`), with the suite's palette, is another (see Data). Their styles
-  ship with the tokens, under `anvil-` class names.
+  ship with the tokens, under `anvil-` class names. The shared parts, by file:
+  - `src/ui/fields.ts`: color swatch (alone, or beside a text field:
+    `addColorTextField`), reset, font and picture buttons, row actions, "Desktop only"
+    badge, help icon and window, text taken when left.
+  - `src/ui/settings.ts`: cards, the Colors list, a newer-version warning, classes
+    for a row that can't be used now or has a problem.
+  - `src/ui/confirm.ts`, `src/ui/pickers.ts`: questions, names, files and folders.
+  - `src/ui/windows.ts`: an editing window's end (`editForm`: problem line, Cancel and
+    the main button, Enter, first field focused, unsaved question), or its parts
+    (`enterSubmits`, `focusFirst`).
+  - `src/ui/toolbar.ts`: a viewer's toolbar buttons (`toolButton`) and where the
+    toolbar sits (`ToolbarPlace`).
+  - `src/ui/window-float.ts`: an editor opened in a window of its own
+    (`openFloatingOverFullScreen`), kept a floating window when Obsidian is full
+    screen on macOS.
+  - `src/anvil-folder.ts`: following Anvil-Tools' folder, and moving a plugin's own
+    folders with it.
+  - `src/paths.ts`, `src/vault-files.ts`, `src/text.ts`: paths, writing files, plurals,
+    lists of names ("A, B and C"), file sizes.
 
 ## Repo and release
 
