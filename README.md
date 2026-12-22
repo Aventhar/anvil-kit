@@ -30,6 +30,9 @@ The shared foundation of the Anvil suite of Obsidian plugins. It is not a plugin
 - **src/exchange.ts, src/ui/exchange.ts:** exports and imports: the file shape every
   plugin's exports share, the Exports-first file picker, and the palette's Export and
   Import buttons.
+- **src/show-links.ts, src/keep-show-links.ts:** windows, blocks with a `show:` line that draw another note's
+  block: reading the link, and `keepShowLinks`, which rewrites windows' links when the
+  note they show is renamed or moved.
 - **styles/tokens.css:** the shared `--anvil-*` design tokens.
 
 ## Using it in a plugin

@@ -113,6 +113,11 @@ using it.
   (`importedName`), and the same thing again is skipped. A single set of settings that
   can only be replaced asks first (`askConfirm`). The palette's buttons are the kit's
   (`paletteExchangeButtons`), under every Colors list.
+- **A window is a block with a `show:` line** linking to another note's block, such as
+  `show: "[[The Reach#The whole history]]"`, drawn there without copying it. *Since
+  anvil-kit 1.16.0.* Read the line with `readShowLink` and call `keepShowLinks` with the
+  plugin's block languages, so windows follow a renamed note (`src/show-links.ts`, `src/keep-show-links.ts`).
+  A window has no pencil; its block is changed in its own note.
 - **Files a plugin makes live under one Anvil folder,** `Anvil` unless the user sets
   another, each kind in a subfolder named for it. The names are `ANVIL_SUBFOLDERS` in
   `src/folders.ts`: `Backups`, `Calendars`, `Dictionary`, `Drawings`, `Exports`, `Fonts`, `Images`,
