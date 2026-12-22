@@ -50,6 +50,11 @@ using it.
   tapped.
 - **Pop-out windows work.** Use `el.doc` and `el.win`, `activeDocument`, and
   `instanceOf`, never the global `document`, `window` or `instanceof` on DOM types.
+- **Windows don't lose work.** A window that edits something and has a Save asks
+  before closing with changes not saved (its X, Escape or a click outside): Save,
+  Discard or Keep editing. Use the kit's `guardUnsaved` (`src/ui/unsaved.ts`); its
+  Cancel and Save call `leave()` first, so they close without asking. A window of one
+  field, a question, a picker or an import's choices doesn't ask.
 
 ## Voice
 
