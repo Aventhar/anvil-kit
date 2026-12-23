@@ -38,6 +38,9 @@ Port Halloway
   nothing for the note says so in one line under its heading ("Nothing from Landmarks for
   this note."), so you can see what's installed and drag the headings into order.
 - **Folded or open is remembered** per section, for every note alike.
+- **A gear at the right of each heading** opens its plugin's settings (`openPluginSettings`,
+  src/ui/settings.ts), as does the heading's right-click menu. Opening a plugin's tab isn't
+  in Obsidian's public API, so the gear is left out where `app.setting` isn't there.
 - **Order:** Scene, Layout, This note, Vault. The more particular to this note a section is,
   the higher it sits. Fixed, not a setting.
 - **No note open** (a canvas, a graph, an empty tab): a short line saying the panel follows

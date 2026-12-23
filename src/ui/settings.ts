@@ -110,3 +110,31 @@ export function warnIfNewer(pluginName: string, saved: number, known: number): b
 	);
 	return true;
 }
+
+/** Obsidian's settings window, which its public API doesn't describe. */
+interface SettingsWindow {
+	open(): void;
+	openTabById(id: string): unknown;
+}
+
+const settingsWindow = (app: App): SettingsWindow | null => {
+	const setting = (app as unknown as { setting?: Partial<SettingsWindow> }).setting;
+	return typeof setting?.open === "function" && typeof setting.openTabById === "function" ? (setting as SettingsWindow) : null;
+};
+
+/** Whether a plugin's settings can be opened directly here. */
+export const canOpenPluginSettings = (app: App): boolean => settingsWindow(app) !== null;
+
+/** Opens Settings on a plugin's tab, by its manifest id. */
+export function openPluginSettings(app: App, pluginId: string): void {
+	const setting = settingsWindow(app);
+	if (!setting) return;
+	setting.open();
+	setting.openTabById(pluginId);
+}
+
+/** A plugin's name as its manifest gives it, or its id. */
+export function pluginName(app: App, pluginId: string): string {
+	const manifests = (app as unknown as { plugins?: { manifests?: Record<string, { name?: string } | undefined> } }).plugins?.manifests;
+	return manifests?.[pluginId]?.name ?? pluginId;
+}
