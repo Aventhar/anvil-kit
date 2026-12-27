@@ -7,8 +7,8 @@
 	"scripts": {
 		"check": "tsc -noEmit -skipLibCheck",
 		"test": "vitest run",
-		"sync": "node scripts/sync.mjs ../anvil-layouts ../anvil-tools ../anvil-landmarks ../anvil-chronicles",
-		"sync:check": "node scripts/sync.mjs --check ../anvil-layouts ../anvil-tools ../anvil-landmarks ../anvil-chronicles"
+		"sync": "node scripts/sync.mjs ../anvil-layouts ../anvil-tools ../anvil-landmarks ../anvil-chronicles ../anvil-data",
+		"sync:check": "node scripts/sync.mjs --check ../anvil-layouts ../anvil-tools ../anvil-landmarks ../anvil-chronicles ../anvil-data"
 	},
 	"author": "Aventhar",
 	"license": "MIT",
