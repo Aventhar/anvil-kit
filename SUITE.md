@@ -20,7 +20,7 @@ pattern Anvil-Layouts lacks, add it here and to Anvil-Layouts together.
 | View types | `anvil-<thing>-<view>` | `anvil-layouts-editor` |
 | Shared tokens | `--anvil-*`, from anvil-kit only | |
 
-Claimed class prefixes: `al` Anvil-Layouts, `at` Anvil-Tools, `lm` Anvil-Landmarks, `ac` Anvil-Chronicles. Claim one here before
+Claimed class prefixes: `al` Anvil-Layouts, `at` Anvil-Tools, `lm` Anvil-Landmarks, `ac` Anvil-Chronicles, `ad` Anvil-Data. Claim one here before
 using it.
 
 ## Look
