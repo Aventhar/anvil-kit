@@ -88,6 +88,17 @@ using it.
   Export, then Import….
 - **A field that renames something is taken when it's left**, not while it's typed
   (`addCommitText`, `src/ui/fields.ts`): property names, prefixes, folders.
+- **Note properties works the same in every plugin.** *Since anvil-kit 1.18.0.* A plugin
+  that reads properties of its own lists them with `notePropertyItems`
+  (`src/ui/note-properties.ts`): **Prefix**, a row for each property, then **Notes with an
+  old name**. A row holds one name, and is blank, with the default in gray, until the
+  person gives the property a name of its own; blank again gives back the default. The
+  prefix is the same: blank, with `anv-` in gray, means `anv-`, never no prefix
+  (`cleanPrefix`), in what's typed and in settings saved before. A name
+  that isn't one, or that another of the plugin's properties has, is refused under the
+  row. The name a property had is kept and still read, without being shown, and a
+  "Rename old … properties" command (`offerRenameOld`) gives notes and bases the names in
+  use, after asking. Anvil-Landmarks is the model.
 - **Help sits beside the field it explains**, as Anvil-Layouts' help icons do.
 
 ## Data

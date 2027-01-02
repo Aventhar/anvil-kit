@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { freePath, movedPath, nested, safeFileName } from "../src/paths";
 import { fileSize, nameList, plural } from "../src/text";
-import { parsePropertyNames, prefixProblem, propertyNameProblem } from "../src/properties";
+import { cleanPrefix, parsePropertyNames, prefixProblem, propertyNameProblem } from "../src/properties";
 
 describe("movedPath", () => {
 	it("moves what's inside, and the folder itself", () => {
@@ -51,6 +51,10 @@ describe("property names", () => {
 		expect(prefixProblem("")).toBeNull();
 		expect(prefixProblem("a b")).not.toBeNull();
 		expect(prefixProblem("-x")).not.toBeNull();
+	});
+	it("takes a blank prefix as anv-", () => {
+		for (const blank of ["", "  ", undefined, null, 3]) expect(cleanPrefix(blank)).toBe("anv-");
+		expect(cleanPrefix(" x- ")).toBe("x-");
 	});
 	it("refuses a name YAML would misread", () => {
 		expect(propertyNameProblem("anv-date")).toBeNull();
